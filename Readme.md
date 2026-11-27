@@ -34,17 +34,17 @@ Smart-Help-Desk/
 ├── templates/
 │   ├── index.html
 │   ├── ticket.html
-│   └── ...
+│   └── tickets.html
+    ├── ticket_details.html
+    └── dashboard.html  
 │
 ├── static/
-│   ├── style.css
-│   └── ...
+│   ├── css
+│       └── style.css
 │
 ├── requirements.txt
 └── README.md
 ```
-
-*Note: Update the folder and file names above to match your actual project structure.*
 
 ## 5. Installation and Setup
 
