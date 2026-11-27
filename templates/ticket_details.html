@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details - Smart Helpdesk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>HelpDesk Portal</h2>
+    </div>
+
+    <div class="container">
+
+        <h1>Ticket Details</h1>
+
+        <div class="dashboard-card">
+
+            <h3>Ticket ID: {{ ticket[0] }}</h3>
+
+            <p><strong>Name:</strong> {{ ticket[1] }}</p>
+            <p><strong>Email:</strong> {{ ticket[2] }}</p>
+            <p><strong>Category:</strong> {{ ticket[3] }}</p>
+            <p><strong>Description:</strong> {{ ticket[4] }}</p>
+            <p><strong>Status:</strong> {{ ticket[5] }}</p>
+            <p><strong>Created At:</strong> {{ ticket[6] }}</p>
+
+        </div>
+
+        <br>
+
+        <a href="{{ url_for('view_tickets') }}">Back to All Tickets</a>
+
+    </div>
+
+</body>
+</html>

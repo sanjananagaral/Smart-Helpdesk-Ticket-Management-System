@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raise a Ticket</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>HelpDesk Portal</h2>
+    </div>
+
+    <div class="container">
+        <h1>Raise a Support Ticket</h1>
+
+        
+
+<form action="{{ url_for('raise_ticket') }}" method="POST">
+
+    <label>Your Name</label><br>
+    <input type="text" name="name"
+           placeholder="Enter your name"
+           minlength="2" maxlength="100"
+           pattern=".*\S.*"
+           title="Please enter a valid name"
+           required><br><br>
+
+    <label>Email Address</label><br>
+    <input type="email" name="email"
+           placeholder="Enter your email"
+           maxlength="150"
+           required><br><br>
+
+    <label>Issue Category</label><br>
+    <select name="category" required>
+        <option value="">Select a category</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Network">Network</option>
+        <option value="Other">Other</option>
+    </select><br><br>
+
+    <label>Describe Your Issue</label><br>
+    <textarea name="description" rows="5"
+              placeholder="Explain your issue"
+              minlength="10"
+              required></textarea><br><br>
+
+    <button type="submit">Submit Ticket</button>
+
+</form>
+
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+
+/* Basic page styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #1e293b;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #14213d;
+    color: white;
+    padding: 20px 50px;
+}
+
+/* Main content */
+.container {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* Main heading */
+h1 {
+    color: #14213d;
+    font-size: 36px;
+}
+
+/* Paragraphs */
+p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Main button */
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Dashboard Styling */
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.dashboard-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #4a90e2;
+}
+
+.dashboard-card h3 {
+    color: #444;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #4a90e2;
+    margin: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ticket Status Styling */
+
+
+/* Ticket Status Colours */
+
+.status-select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.status-select.open {
+    background-color: #fff0d9;
+    color: #c56a00;
+    border-color: #f5c47a;
+}
+
+.status-select.in-progress {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-color: #93c5fd;
+}
+
+.status-select.resolved {
+    background-color: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+}
+
+
+/* Tickets Page Styling */
+
+table {
+    width: 95%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+th {
+    background-color: #14213d;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+tbody tr:hover {
+    background-color: #e0ecff;
+}
+
+table button {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.status-select {
+    background-color: white;
+}
+
+/* Search area */
+form input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 5px;
+}

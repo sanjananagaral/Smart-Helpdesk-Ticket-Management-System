@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Tickets - Smart Helpdesk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <h1>All Support Tickets</h1>
+
+
+<form action="{{ url_for('view_tickets') }}" method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by Ticket ID or Email"
+        value="{{ search }}"
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="{{ url_for('view_tickets') }}">Clear</a>
+
+</form>
+
+<br>
+
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Ticket ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>
+    <a href="{{ url_for('ticket_details', ticket_id=ticket[0]) }}">
+        {{ ticket[0] }}
+    </a>
+</td>
+                <td>{{ ticket[1] }}</td>
+                <td>{{ ticket[2] }}</td>
+                <td>{{ ticket[3] }}</td>
+                <td>{{ ticket[4] }}</td>
+                
+<td>
+    <form action="{{ url_for('update_status', ticket_id=ticket[0]) }}" method="POST">
+
+        <select name="status" class="status-select {{ ticket[5]|lower|replace(' ', '-') }}">
+           <option value="Open" {% if ticket[5] == 'Open' %}selected{% endif %}>
+    Open
+</option>
+
+<option value="In Progress" {% if ticket[5] == 'In Progress' %}selected{% endif %}>
+    In Progress
+</option>
+
+<option value="Resolved" {% if ticket[5] == 'Resolved' %}selected{% endif %}>
+    Resolved
+</option>
+        </select>
+
+        <button type="submit">Update</button>
+
+    </form>
+</td>
+
+                <td>{{ ticket[6] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
